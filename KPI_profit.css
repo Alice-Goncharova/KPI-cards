@@ -1,0 +1,105 @@
+#chart-id-498424 {
+  /* 1) Бары по левому краю */
+  .main-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    height: 130px;
+    padding-bottom: 20px;
+  }
+  /*  Вариант: бейдж YoY на одной строке с числом, строго по вертикальному центру */
+  .kpi-summary {
+    display: flex;
+    align-items: center; /* выравнивает по вертикальному центру */
+    gap: 8px;
+    line-height: 1;
+  }
+  .current-value {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+  }
+  .deviation {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .dashboard-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .chart-container {
+    width: 300px;
+    height: 220px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    position: relative;
+  }
+  .chart-header {
+    margin-bottom: 12px;
+  }
+  .header-title h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #2d3748;
+  }
+  .current-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d3748;
+  }
+  .increase {
+    background: #f0fff4;
+    color: #38a169;
+    border: 1px solid #c6f6d5;
+  }
+  .decrease {
+    background: #fff5f5;
+    color: #e53e3e;
+    border: 1px solid #fed7d7;
+  }
+  .chart-item {
+    flex: 0 0 40px;
+    height: 100%;
+    position: relative;
+    margin: 0 10px;
+  }
+  .bar-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    transition: height 0.3s ease;
+    position: relative;
+  }
+  .bar-value {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #4a5568;
+    white-space: nowrap;
+  }
+  .x-axis-label {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #718096;
+    white-space: nowrap;
+  }
+}

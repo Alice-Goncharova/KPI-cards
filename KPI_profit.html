@@ -1,0 +1,28 @@
+<div class="dashboard-container">
+  <div class="chart-container">
+    <div class="chart-header">
+      <div class="header-title">
+        <h3>Total Profit</h3> {{#each data}}{{#if @last}}
+        <div class="kpi-summary">
+          <div class="current-value">{{#if (gt this.profit_sum 1000000)}}${{formatCurrency (division this.profit_sum 1000000) locale='ru' pattern='#,##0.00'}}M{{else if (gt this.profit_sum 1000)}}${{formatCurrency (division  this.profit_sum 1000) locale='ru'   pattern='#,##0.00'}}K{{else}}${{formatCurrency this.profit_sum locale="ru" pattern='#,##0.'}}{{/if}}
+          </div>
+          <div class="deviation {{#if (gt deviation 0)}}increase{{else}}decrease{{/if}}"> {{formatCurrency this.deviation locale="ru" pattern='#,##0.'}}% YoY </div>
+        </div>   {{/if}}{{/each}}
+      </div>
+    </div>
+    <div class="main-container">
+      {{#each data}}
+      <div class="chart-item">
+        <div class="bar-container">
+          <div
+            class="bar"
+            style="height:calc(({{this.profit_sum}}/{{this.max_metric_value}})*80%);background:{{#if @last}}#aae3c1{{else}}#e2e8f7{{/if}};" >
+            <span class="bar-value" >{{#if (gt this.profit_sum 1000000)}}${{formatCurrency (division  this.profit_sum 1000000) locale='ru' pattern='#,##0.00'}}M{{else  if (gt this.profit_sum 1000)}}${{formatCurrency (division  this.profit_sum 1000) locale='ru'  pattern='#,##0.00'}}K{{else}}${{formatCurrency this.profit_sum  locale="ru" pattern='#,##0.'}}{{/if}}</span >
+          </div>
+        </div>
+        <div class="x-axis-label">{{this.year}}</div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</div>
